@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة حمزة للتطوير والحياة | Hamza Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    .code-font {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      text-align: left;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .light-theme {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .light-theme .glass-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+    .light-theme .text-slate-300,
+    .light-theme .text-slate-400 {
+      color: #475569;
+    }
+    .light-theme input,
+    .light-theme select,
+    .light-theme textarea {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16 transition-colors duration-200">
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-700/50 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-black text-xl text-white shadow-lg">
+          ح
+        </div>
+        <div>
+          <h1 class="font-black text-lg sm:text-xl leading-tight">
+            منصة <span id="hdr-son-name" class="text-sky-400">حمزة</span> للتطوير والحياة
+          </h1>
+          <p class="text-xs text-slate-400">
+            المستوى <span id="hdr-level" class="font-bold text-amber-400">3</span> •
+            <span id="hdr-xp" class="font-bold text-emerald-400">260</span> XP •
+            <span id="hdr-streak" class="font-bold text-orange-400">6</span> أيام التزام 🔥
+          </p>
+        </div>
+      </div>
+
+      <!-- روابط التواصل السريعة -->
+      <div class="flex items-center gap-2">
+        <a id="link-fb" href="https://facebook.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold hover:bg-blue-600 hover:text-white transition">فيسبوك</a>
+        <a id="link-wa" href="https://wa.me/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold hover:bg-emerald-600 hover:text-white transition">واتساب</a>
+        <a id="link-yt" href="https://youtube.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-rose-600/20 text-rose-400 border border-rose-500/30 text-xs font-bold hover:bg-rose-600 hover:text-white transition">يوتيوب</a>
+      </div>
+
+      <!-- أزرار التبديل والوضع -->
+      <div class="flex items-center gap-2">
+        <button id="btn-view-son" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold shadow">واجهة حمزة</button>
+        <button id="btn-view-parent" class="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 text-xs font-extrabold hover:bg-slate-700">لوحة الوالد عبد الرؤف</button>
+        <button id="btn-toggle-theme" title="تغيير المظهر" class="px-3 py-2 rounded-xl bg-slate-800 text-amber-300 border border-slate-700 text-xs font-bold">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- إشعار منبثق -->
+  <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden px-5 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-sm shadow-2xl"></div>
+
+  <!-- ==================== واجهة الابن (حمزة) ==================== -->
+  <main id="son-view" class="max-w-7xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- 1. أوقات الترفيه وجودة الحياة -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-amber-400">☕ استراحة الأصدقاء</span>
+          <h3 class="font-extrabold text-base mt-1">شرب القهوة مع الأصدقاء</h3>
+          <p class="text-xs text-slate-400 mt-1">جلسة قهوة وسوالف لتجديد النشاط بعد الإنجاز</p>
+        </div>
+        <button data-lifestyle="قهوة مع الأصدقاء ☕" data-xp="10" class="lifestyle-btn mt-4 w-full py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-extrabold hover:bg-amber-500 hover:text-slate-950 transition">
+          + تسجيل جلسة قهوة (10+ XP)
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-emerald-400">🍽️ لمة البيت</span>
+          <h3 class="font-extrabold text-base mt-1">الأكل مع العائلة</h3>
+          <p class="text-xs text-slate-400 mt-1">وجبة دافئة ولمة عائلية مع الوالد عبد الرؤف</p>
+        </div>
+        <button data-lifestyle="الأكل مع العائلة 🍽️" data-xp="20" class="lifestyle-btn mt-4 w-full py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold hover:bg-emerald-500 hover:text-slate-950 transition">
+          + تسجيل وجبة عائلية (20+ XP)
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-purple-400">🎮 ترفيه منضبط (<span id="gaming-mins">45</span> د اليوم)</span>
+          <h3 class="font-extrabold text-base mt-1">وقت اللعب (Gaming)</h3>
+          <p class="text-xs text-slate-400 mt-1">جلسة لعب منظمة ضمن الحد الصحي اليومي</p>
+        </div>
+        <button id="btn-add-gaming" class="mt-4 w-full py-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-extrabold hover:bg-purple-500 hover:text-white transition">
+          + تسجيل جلسة لعب (30د)
+        </button>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-sky-400">⚽ أجواء حماسية</span>
+          <h3 class="font-extrabold text-base mt-1">مشاهدة المباراة</h3>
+          <p class="text-xs text-slate-400 mt-1">متابعة مباراة الفريق المفضل وتشجيع حماسي</p>
+        </div>
+        <button data-lifestyle="مشاهدة المباراة ⚽" data-xp="10" class="lifestyle-btn mt-4 w-full py-2 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-extrabold hover:bg-sky-500 hover:text-slate-950 transition">
+          + تسجيل سهرة مباراة (10+ XP)
+        </button>
+      </div>
+    </section>
+
+    <!-- سجل اللحظات الجميلة -->
+    <section class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs font-bold text-slate-300">آخر الأنشطة واللحظات المسجلة:</div>
+      <div id="lifestyle-logs-list" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- 2. ألبوم صور العائلة وذكرياتنا الجميلة -->
+    <section class="glass-card rounded-3xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black">📸 ألبوم صور العائلة وذكرياتنا الجميلة</h2>
+          <p class="text-xs text-slate-400">ارفع صورك مع الوالد عبد الرؤف والعائلة واحفظها في واجهتك الرئيسية (تُضغط تلقائياً)</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" id="photo-caption-input" placeholder="عنوان الصورة (اختياري)..." class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none" />
+          <label class="cursor-pointer px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-extrabold shadow hover:opacity-95 transition">
+            + رفع صورة جديدة
+            <input type="file" id="family-photo-input" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div id="family-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. الواجبات المدرسية، الأعمال، المواعيد، ومؤقت التركيز -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- الواجبات والأعمال -->
+      <div class="lg:col-span-2 glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-black">📚 الواجبات المدرسية والأعمال المنزلية</h2>
+          <form id="add-task-form" class="flex flex-wrap gap-2">
+            <input type="text" id="new-task-title" required placeholder="أضف واجباً أو عملاً..." class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <select id="new-task-type" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+              <option value="homework">واجب مدرسي</option>
+              <option value="chore">عمل منزلي / خارجي</option>
+            </select>
+            <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">+ إضافة</button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-xs font-extrabold text-sky-400 mb-2">الواجبات المدرسية</h3>
+            <div id="son-homework-list" class="space-y-2.5"></div>
+          </div>
+          <div>
+            <h3 class="text-xs font-extrabold text-emerald-400 mb-2">الأعمال المنزلية والخارجية</h3>
+            <div id="son-chores-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- مؤقت التركيز والمواعيد -->
+      <div class="space-y-6">
+        <div class="glass-card rounded-3xl p-5 text-center space-y-3">
+          <span id="pomo-mode-label" class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold">دراسة مركزة 25د</span>
+          <div id="pomo-timer-display" class="text-4xl font-black tracking-wider text-white py-2">25:00</div>
+          <div class="flex justify-center gap-2">
+            <button id="pomo-start-btn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">ابدأ</button>
+            <button id="pomo-study-btn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">25د</button>
+            <button id="pomo-break-btn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">5د راحة</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-black">🗓️ جدول المواعيد القادمة</h3>
+          <div id="son-schedule-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. أكاديمية البرمجة ومحرر الكود الحي -->
+    <section class="glass-card rounded-3xl p-5 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black">💻 أكاديمية مبادئ البرمجة وملعب الكود الحي</h2>
+          <p class="text-xs text-slate-400">تعلّم أساسيات HTML و CSS و JavaScript و Python وجرّب الكود مباشرة</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-clang="html" class="clang-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-orange-600 text-white">HTML</button>
+          <button data-clang="css" class="clang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">CSS</button>
+          <button data-clang="js" class="clang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">JavaScript</button>
+          <button data-clang="python" class="clang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">Python</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- قائمة الدروس -->
+        <div class="lg:col-span-4 space-y-2.5">
+          <h3 id="coding-lang-title" class="text-sm font-extrabold text-orange-400">أساسيات بناء صفحات الويب — HTML</h3>
+          <div id="coding-lessons-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- المحرر والمعاينة -->
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400">محرر الكود التفاعلي (اكتب كودك هنا):</span>
+            <div class="flex gap-2">
+              <button id="btn-reset-code" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إعادة المثال</button>
+              <button id="btn-run-code" class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">▶ تشغيل الكود</button>
+            </div>
+          </div>
+
+          <textarea id="code-sandbox-editor" rows="8" class="code-font w-full p-4 rounded-2xl bg-slate-950 text-emerald-300 border border-slate-700 text-xs leading-relaxed focus:outline-none"></textarea>
+
+          <div>
+            <span class="text-xs font-bold text-slate-400 block mb-1.5">نتيجة التشغيل:</span>
+            <iframe id="code-sandbox-preview" title="معاينة الكود" class="w-full h-40 rounded-2xl bg-white border border-slate-700"></iframe>
+            <pre id="code-sandbox-console" class="code-font hidden w-full min-h-[120px] p-4 rounded-2xl bg-slate-950 text-amber-300 border border-slate-700 text-xs whitespace-pre-wrap"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. مختبر سرعة الكتابة واللغة الإنجليزية -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- مختبر الكتابة -->
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">⌨️ مختبر سرعة الكتابة على الكمبيوتر (Typing)</h2>
+          <span class="text-xs font-bold text-sky-400">أعلى سرعة: <span id="best-wpm">38</span> WPM</span>
+        </div>
+        <div id="typing-target-text" class="code-font p-3.5 rounded-2xl bg-slate-900 border border-slate-700 text-sm text-sky-300 select-none"></div>
+        <input type="text" id="typing-user-input" placeholder="ابدأ بكتابة الجملة الإنجليزية أعلاه هنا..." class="code-font w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none" />
+        <div class="flex items-center justify-between text-xs">
+          <span>السرعة الحالية: <strong id="live-wpm" class="text-emerald-400">0</strong> WPM</span>
+          <button id="btn-new-typing" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 font-bold">جملة جديدة ↻</button>
+        </div>
+      </div>
+
+      <!-- اللغة الإنجليزية -->
+      <div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">🌍 تحدي اللغة الإنجليزية اليومي</h2>
+          <span class="text-xs font-bold text-emerald-400">المحفوظ: <span id="words-learned-count">50</span> كلمة</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700 space-y-1.5">
+          <div id="en-word-title" class="code-font text-xl font-black text-amber-400">Persistence</div>
+          <p id="en-word-meaning" class="text-xs text-slate-200">المثابرة والإصرار على تحقيق الهدف رغم الصعوبات.</p>
+          <p id="en-word-example" class="code-font text-xs text-slate-400 pt-1">Success in coding requires daily persistence.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-next-word" class="flex-1 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">كلمة أخرى</button>
+          <button id="btn-master-word" class="flex-1 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">حفظتها (+15 XP)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. المحفظة، المصروفات، ومتجر المكافآت -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- المحفظة والمصروفات -->
+      <div class="lg:col-span-2 glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg font-black">💰 محفظة حمزة والمصروف الشخصي</h2>
+          <div class="flex gap-3 text-xs font-extrabold">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300">الرصيد: <span id="wallet-balance">160</span> <span class="curr-label">ر.س</span></span>
+            <span class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300">الادخار: <span id="wallet-saved">350</span> <span class="curr-label">ر.س</span></span>
+          </div>
+        </div>
+
+        <form id="expense-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input type="text" id="exp-title" required placeholder="بيان الصرف أو الادخار..." class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <input type="number" id="exp-amount" required min="1" placeholder="المبلغ" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+          <select id="exp-action" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+            <option value="spend">مصروف (-)</option>
+            <option value="save">نقل للادخار (+)</option>
+          </select>
+          <button type="submit" class="sm:col-span-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">تسجيل العملية المالية</button>
+        </form>
+
+        <div id="wallet-logs-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+      </div>
+
+      <!-- متجر المكافآت -->
+      <div class="glass-card rounded-3xl p-5 space-y-3">
+        <h2 class="text-base font-black">🎁 متجر مكافآت الإنجاز</h2>
+        <div id="rewards-store-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== لوحة تحكم الوالد (عبد الرؤف) ==================== -->
+  <section id="parent-view" class="hidden max-w-5xl mx-auto px-4 pt-6 space-y-6">
+    <!-- شاشة قفل PIN -->
+    <div id="parent-lock-box" class="max-w-md mx-auto glass-card rounded-3xl p-6 text-center space-y-4">
+      <div class="text-3xl">🔐</div>
+      <h2 class="text-lg font-black">لوحة إشراف الوالد <span id="lock-father-name">عبد الرؤف</span></h2>
+      <p class="text-xs text-slate-400">أدخل رمز PIN للمتابعة (الافتراضي: 1234)</p>
+      <input type="password" id="parent-pin-input" maxlength="6" placeholder="****" class="w-40 mx-auto text-center tracking-widest px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-lg font-black text-white" />
+      <div>
+        <button id="btn-unlock-parent" class="px-6 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">دخول اللوحة</button>
+      </div>
+    </div>
+
+    <!-- محتوى لوحة الوالد بعد الفتح -->
+    <div id="parent-dashboard-content" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black">أهلاً بك يا <span class="father-name-lbl text-sky-400">عبد الرؤف</span> 👋</h2>
+          <p class="text-xs text-slate-400">إدارة مهام <span class="son-name-lbl font-bold">حمزة</span>، المصروف، والمكافآت</p>
+        </div>
+        <button id="btn-lock-parent" class="px-4 py-2 rounded-xl bg-rose-600/20 text-rose-300 border border-rose-500/30 text-xs font-bold">قفل اللوحة 🔒</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- اعتماد المهام وإضافة مصروف -->
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-base font-black">✅ مهام بانتظار الاعتماد وتحويل المصروف</h3>
+          <div id="parent-approvals-list" class="space-y-2"></div>
+
+          <div class="pt-3 border-t border-slate-700/60 space-y-2">
+            <label class="text-xs font-bold text-slate-300 block">تحويل مصروف أو مكافأة مالية لحمزة:</label>
+            <div class="flex gap-2">
+              <input type="number" id="grant-money-amount" placeholder="المبلغ" class="w-28 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <input type="text" id="grant-money-note" placeholder="السبب (مثلاً: مصروف الأسبوع)" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <button id="btn-grant-money" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">تحويل</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- إضافة موعد وتخصيص الإعدادات -->
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-base font-black">⚙️ الإعدادات وإضافة المواعيد</h3>
+          <form id="add-appointment-form" class="space-y-2">
+            <input type="text" id="app-title-input" required placeholder="عنوان الموعد (درس، تمرين، زيارة...)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+            <div class="flex gap-2">
+              <input type="text" id="app-day-input" required placeholder="اليوم والساعة" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-extrabold">+ موعد</button>
+            </div>
+          </form>
+
+          <div class="pt-3 border-t border-slate-700/60 grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <label class="text-slate-400 block mb-1">رمز PIN الجديد:</label>
+              <input type="text" id="set-pin-input" maxlength="6" class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">العملة:</label>
+              <input type="text" id="set-currency-input" class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white" />
+            </div>
+            <button id="btn-save-settings" class="col-span-2 mt-1 py-2 rounded-xl bg-indigo-600 text-white font-extrabold">حفظ الإعدادات</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نافذة تكبير الصورة -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full glass-card rounded-3xl p-4 space-y-3">
+      <img id="modal-photo-img" src="" alt="صورة العائلة" class="w-full max-h-[70vh] object-contain rounded-2xl bg-slate-950" />
+      <div class="flex items-center justify-between">
+        <span id="modal-photo-title" class="text-sm font-bold"></span>
+        <div class="flex gap-2">
+          <button id="btn-delete-photo" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">حذف الصورة</button>
+          <button id="btn-close-modal" class="px-4 py-1.5 rounded-xl bg-slate-700 text-white text-xs font-bold">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'hamza_hub_v3_clean';
+
+      const codingAcademyData = {
+        html: {
+          title: 'أساسيات بناء صفحات الويب — HTML',
+          color: 'text-orange-400',
+          mode: 'iframe',
+          sample: [
+            '<div style="font-family: Tahoma; direction: rtl; padding: 16px; background: #f0f9ff; border-radius: 12px;">',
+            '  <h2 style="color: #0284c7; margin: 0 0 8px;">مرحباً بك في صفحة حمزة!</h2>',
+            '  <p style="color: #334155; margin: 0;">هذا أول كود HTML أكتبه بنفسي.</p>',
+            '</div>'
+          ].join('\n'),
+          lessons: [
+            { id: 'h1', title: '1. هيكل الصفحة والعناوين والفقرات', desc: 'تعلم كيف تبني الهيكل الأساسي لأي صفحة إنترنت.' },
+            { id: 'h2', title: '2. الروابط والصور والقوائم', desc: 'إضافة الصور والانتقال بين الصفحات باحترافية.' },
+            { id: 'h3', title: '3. الأزرار ونماذج الإدخال', desc: 'بناء عناصر تفاعلية يستجيب لها المستخدم.' }
+          ]
+        },
+        css: {
+          title: 'التصميم والألوان والتنسيق — CSS',
+          color: 'text-sky-400',
+          mode: 'iframe',
+          sample: [
+            '<style>',
+            '  .card { font-family: Tahoma; direction: rtl; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: white; padding: 18px; border-radius: 16px; text-align: center; }',
+            '</style>',
+            '<div class="card">',
+            '  <h3>بطاقة مصممة بلغة CSS ✨</h3>',
+            '  <p>جرّب تغيير الألوان أو الحواف في المحرر!</p>',
+            '</div>'
+          ].join('\n'),
+          lessons: [
+            { id: 'c1', title: '1. الألوان والخلفيات والخطوط', desc: 'تنسيق النصوص واختيار تدرجات لونية عصرية.' },
+            { id: 'c2', title: '2. المسافات والحواف الدائرية', desc: 'التحكم بالمسافات والظلال وتنسيق البطاقات.' },
+            { id: 'c3', title: '3. ترتيب العناصر المرن Flexbox', desc: 'تصميم واجهات متجاوبة تعمل على الجوال والكمبيوتر.' }
+          ]
+        },
+        js: {
+          title: 'الذكاء والتفاعل البرمجي — JavaScript',
+          color: 'text-amber-400',
+          mode: 'console',
+          sample: [
+            'let studentName = "حمزة";',
+            'let level = 3;',
+            'let bonusXP = 50;',
+            '',
+            'function greetHero(name, lvl) {',
+            '  return "أهلاً بالبطل " + name + " — مستواك الحالي: " + lvl;',
+            '}',
+            '',
+            'console.log(greetHero(studentName, level));',
+            'console.log("نقاطك بعد المكافأة:", (260 + bonusXP) + " XP");'
+          ].join('\n'),
+          lessons: [
+            { id: 'j1', title: '1. المتغيرات وأنواع البيانات', desc: 'تخزين الأسماء والأرقام داخل ذاكرة البرنامج.' },
+            { id: 'j2', title: '2. الشروط المنطقية والحلقات', desc: 'جعل البرنامج يتخذ قرارات ذكية ويكرر المهام.' },
+            { id: 'j3', title: '3. الدوال والتفاعل مع الصفحة', desc: 'كتابة أوامر قابلة لإعادة الاستخدام.' }
+          ]
+        },
+        python: {
+          title: 'لغة الذكاء الاصطناعي والخوارزميات — Python',
+          color: 'text-emerald-400',
+          mode: 'console',
+          sample: [
+            'name = "حمزة"',
+            'father = "عبد الرؤف"',
+            'xp = 260 + 40',
+            '',
+            'print("مرحباً بك في بايثون يا", name)',
+            'print("تحية تقدير للوالد", father)',
+            'print("إجمالي نقاطك:", xp)',
+            '',
+            'for i in range(1, 4):',
+            '    print("خطوة برمجية رقم:", i * 10)'
+          ].join('\n'),
+          lessons: [
+            { id: 'p1', title: '1. الطباعة والمتغيرات والعمليات الحسابية', desc: 'أول خطواتك في كتابة كود بايثون نظيف وسهل القراءة.' },
+            { id: 'p2', title: '2. الجمل الشرطية والقوائم', desc: 'تنظيم البيانات والتحكم في مسار البرنامج.' },
+            { id: 'p3', title: '3. الحلقات التكرارية والدوال', desc: 'بناء برامج صغيرة وحل المسائل المنطقية.' }
+          ]
+        }
+      };
+
+      const englishWordsBank = [
+        { en: 'Persistence', ar: 'المثابرة والإصرار على تحقيق الهدف رغم الصعوبات.', ex: 'Success in coding requires daily persistence.' },
+        { en: 'Algorithm', ar: 'خوارزمية: مجموعة خطوات منطقية مرتبة لحل مشكلة برمجية.', ex: 'We designed a fast algorithm to sort the data.' },
+        { en: 'Discipline', ar: 'الانضباط الذاتي والالتزام بالخطة اليومية.', ex: 'Discipline turns big dreams into daily habits.' },
+        { en: 'Milestone', ar: 'إنجاز مرحلي مهم في طريق مشروع كبير.', ex: 'Finishing my first Python app was a great milestone.' }
+      ];
+
+      const typingSentences = [
+        'Code is like humor. When you have to explain it, it is bad.',
+        'Small daily improvements over time lead to stunning results.',
+        'First solve the problem, then write the clean code.',
+        'Focus on progress every day, not perfection all at once.'
+      ];
+
+      const defaultState = {
+        theme: 'dark',
+        settings: {
+          sonName: 'حمزة',
+          fatherName: 'عبد الرؤف',
+          currency: 'ر.س',
+          parentPin: '1234'
+        },
+        xp: 260,
+        streak: 6,
+        wordsLearned: 50,
+        wordIdx: 0,
+        bestWpm: 38,
+        gamingMinutesToday: 45,
+        completedLessons: ['h1', 'p1'],
+        familyPhotos: [
+          {
+            id: 'ph1',
+            title: 'لحظة جميلة مع الوالد عبد الرؤف',
+            src: 'https://placehold.co/800x500/1e293b/38bdf8?text=Hamza+%26+Abdulraouf+Family'
+          },
+          {
+            id: 'ph2',
+            title: 'رحلة العائلة ونزهة نهاية الأسبوع',
+            src: 'https://placehold.co/800x500/0f172a/34d399?text=Family+Weekend+Memories'
+          }
+        ],
+        lifestyleLogs: [
+          { title: 'الأكل مع العائلة 🍽️', time: 'اليوم' },
+          { title: 'قهوة مع الأصدقاء ☕', time: 'أمس' }
+        ],
+        tasks: [
+          { id: 't1', title: 'حل تمارين الرياضيات', type: 'homework', xp: 30, money: 0, status: 'pending' },
+          { id: 't2', title: 'مراجعة قواعد اللغة الإنجليزية', type: 'homework', xp: 25, money: 0, status: 'pending' },
+          { id: 't3', title: 'ترتيب الغرفة والمكتب', type: 'chore', xp: 20, money: 10, status: 'pending' },
+          { id: 't4', title: 'إحضار مستلزمات المنزل', type: 'chore', xp: 25, money: 15, status: 'waiting_approval' }
+        ],
+        appointments: [
+          { id: 'a1', title: 'حصة برمجة وتطبيق عملي', day: 'غداً 5:00 م' },
+          { id: 'a2', title: 'تمرين الرياضة الأسبوعي', day: 'الخميس 6:30 م' }
+        ],
+        wallet: {
+          balance: 160,
+          saved: 350,
+          logs: [
+            { title: 'مصروف أسبوعي من الوالد عبد الرؤف', amount: '+100', type: 'in' },
+            { title: 'شراء كتاب برمجة', amount: '-40', type: 'out' }
+          ]
+        },
+        rewards: [
+          { id: 'r1', title: 'ساعة لعب إضافية في عطلة الأسبوع', cost: 120 },
+          { id: 'r2', title: 'طلب وجبة عشاء مفضلة', cost: 200 },
+          { id: 'r3', title: 'مكافأة مالية 50 ر.س', cost: 350 }
+        ]
+      };
+
+      let state = loadState();
+      let activeCodingLang = 'html';
+      let pomoSeconds = 25 * 60;
+      let pomoInterval = null;
+      let typingStartTime = null;
+      let currentTypingText = typingSentences[0];
+      let selectedPhotoId = null;
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? Object.assign({}, defaultState, JSON.parse(saved)) : JSON.parse(JSON.stringify(defaultState));
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          toast('مساحة المتصفح ممتلئة، احذف بعض الصور القديمة.');
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toast(msg) {
+        const box = document.getElementById('toast-box');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        clearTimeout(box._t);
+        box._t = setTimeout(() => box.classList.add('hidden'), 3200);
+      }
+
+      function renderAll() {
+        document.body.classList.toggle('light-theme', state.theme === 'light');
+        document.getElementById('hdr-son-name').textContent = state.settings.sonName;
+        document.getElementById('hdr-xp').textContent = state.xp;
+        document.getElementById('hdr-level').textContent = Math.max(1, Math.floor(state.xp / 100) + 1);
+        document.getElementById('hdr-streak').textContent = state.streak;
+        document.getElementById('gaming-mins').textContent = state.gamingMinutesToday;
+        document.querySelectorAll('.curr-label').forEach(el => (el.textContent = state.settings.currency));
+
+        renderLifestyleLogs();
+        renderFamilyPhotos();
+        renderTasksAndSchedule();
+        renderCodingAcademy();
+        renderEnglishCard();
+        renderWalletAndRewards();
+        renderParentPanel();
+      }
+
+      function renderLifestyleLogs() {
+        const container = document.getElementById('lifestyle-logs-list');
+        container.innerHTML = state.lifestyleLogs
+          .slice(0, 6)
+          .map(
+            item =>
+              `<span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs text-slate-200">${escapeHtml(item.title)} • <span class="text-slate-400">${escapeHtml(item.time)}</span></span>`
+          )
+          .join('');
+      }
+
+      function renderFamilyPhotos() {
+        const grid = document.getElementById('family-photos-grid');
+        grid.innerHTML = state.familyPhotos
+          .map(
+            ph => `
+          <div data-photo-id="${ph.id}" class="photo-card cursor-pointer group relative overflow-hidden rounded-2xl border border-slate-700/60 bg-slate-900">
+            <img src="${ph.src}" alt="${escapeHtml(ph.title)}" class="w-full h-48 object-cover group-hover:scale-105 transition duration-300" />
+            <div class="p-3 bg-slate-900/90">
+              <p class="text-xs font-bold text-slate-100 truncate">${escapeHtml(ph.title)}</p>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      function compressAndAddPhoto(file, title) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.72);
+            state.familyPhotos.unshift({
+              id: 'ph_' + Date.now(),
+              title: title || 'ذكرى عائلية جميلة ❤️',
+              src: compressed
+            });
+            saveState();
+            renderFamilyPhotos();
+            toast('تم حفظ الصورة في ألبوم العائلة بنجاح! 📸');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderTasksAndSchedule() {
+        const hws = state.tasks.filter(t => t.type === 'homework');
+        const chores = state.tasks.filter(t => t.type === 'chore');
+
+        const renderItem = t => {
+          let btnHtml = '';
+          if (t.status === 'pending') {
+            btnHtml = `<button data-complete-task="${t.id}" class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">أنجزتها</button>`;
+          } else if (t.status === 'waiting_approval') {
+            btnHtml = `<span class="text-xs font-bold text-amber-400">⏳ بانتظار اعتماد ${escapeHtml(state.settings.fatherName)}</span>`;
+          } else {
+            btnHtml = `<span class="text-xs font-bold text-emerald-400">✅ معتمدة</span>`;
+          }
+          return `
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700/60 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold">${escapeHtml(t.title)}</div>
+                <div class="text-[11px] text-slate-400">+${t.xp} XP ${t.money > 0 ? '• +' + t.money + ' ' + escapeHtml(state.settings.currency) : ''}</div>
+              </div>
+              ${btnHtml}
+            </div>`;
+        };
+
+        document.getElementById('son-homework-list').innerHTML = hws.map(renderItem).join('');
+        document.getElementById('son-chores-list').innerHTML = chores.map(renderItem).join('');
+
+        document.getElementById('son-schedule-list').innerHTML = state.appointments
+          .map(
+            a => `
+          <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/60 flex items-center justify-between text-xs">
+            <span class="font-bold">${escapeHtml(a.title)}</span>
+            <span class="text-sky-400 font-semibold">${escapeHtml(a.day)}</span>
+          </div>`
+          )
+          .join('');
+      }
+
+      function renderCodingAcademy() {
+        const data = codingAcademyData[activeCodingLang];
+        const titleEl = document.getElementById('coding-lang-title');
+        titleEl.textContent = data.title;
+        titleEl.className = 'text-sm font-extrabold ' + data.color;
+
+        document.getElementById('coding-lessons-list').innerHTML = data.lessons
+          .map(l => {
+            const done = state.completedLessons.includes(l.id);
+            return `
+            <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700/60 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold">${escapeHtml(l.title)}</h4>
+                ${done ? '<span class="text-xs text-emerald-400 font-bold">✅ مكتمل</span>' : ''}
+              </div>
+              <p class="text-[11px] text-slate-400">${escapeHtml(l.desc)}</p>
+              ${!done ? `<button data-lesson-id="${l.id}" class="complete-lesson-btn px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">أتممت الدرس (+25 XP)</button>` : ''}
+            </div>`;
+          })
+          .join('');
+      }
+
+      function loadCodingSample() {
+        document.getElementById('code-sandbox-editor').value = codingAcademyData[activeCodingLang].sample;
+        runSandboxCode();
+      }
+
+      function runSandboxCode() {
+        const code = document.getElementById('code-sandbox-editor').value;
+        const iframe = document.getElementById('code-sandbox-preview');
+        const consoleBox = document.getElementById('code-sandbox-console');
+        const mode = codingAcademyData[activeCodingLang].mode;
+
+        if (mode === 'iframe') {
+          iframe.classList.remove('hidden');
+          consoleBox.classList.add('hidden');
+          iframe.srcdoc = code;
+        } else if (activeCodingLang === 'js') {
+          iframe.classList.add('hidden');
+          consoleBox.classList.remove('hidden');
+          const logs = [];
+          const customConsole = {
+            log: (...args) => logs.push(args.map(a => String(a)).join(' '))
+          };
+          try {
+            const fn = new Function('console', code);
+            fn(customConsole);
+            consoleBox.textContent = logs.length ? logs.join('\n') : '✓ تم تشغيل كود JavaScript بنجاح.';
+          } catch (err) {
+            consoleBox.textContent = '❌ خطأ: ' + err.message;
+          }
+        } else {
+          iframe.classList.add('hidden');
+          consoleBox.classList.remove('hidden');
+          consoleBox.textContent = runSimplePython(code);
+        }
+      }
+
+      function runSimplePython(code) {
+        try {
+          const lines = code.split('\n');
+          const env = {};
+          const out = [];
+
+          const evalVal = expr => {
+            const t = expr.trim();
+            if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) {
+              return t.slice(1, -1);
+            }
+            if (Object.prototype.hasOwnProperty.call(env, t)) return env[t];
+            let replaced = t;
+            Object.keys(env).forEach(k => {
+              if (typeof env[k] === 'number') {
+                replaced = replaced.replace(new RegExp('\\b' + k + '\\b', 'g'), String(env[k]));
+              }
+            });
+            if (/^[0-9+\-*/().\s]+$/.test(replaced)) {
+              return Function('"use strict"; return (' + replaced + ')')();
+            }
+            return t;
+          };
+
+          for (let i = 0; i < lines.length; i++) {
+            const raw = lines[i];
+            const line = raw.trim();
+            if (!line || line.startsWith('#')) continue;
+
+            if (line.startsWith('for ') && line.includes(' in range(') && line.endsWith(':')) {
+              const m = line.match(/^for\s+(\w+)\s+in\s+range\(([^)]+)\):$/);
+              if (m) {
+                const varName = m[1];
+                const parts = m[2].split(',').map(p => Number(evalVal(p)));
+                const start = parts.length > 1 ? parts[0] : 0;
+                const end = parts.length > 1 ? parts[1] : parts[0];
+                const body = [];
+                while (i + 1 < lines.length && (lines[i + 1].startsWith('    ') || lines[i + 1].startsWith('\t'))) {
+                  body.push(lines[++i].trim());
+                }
+                for (let n = start; n < end; n++) {
+                  env[varName] = n;
+                  body.forEach(bLine => {
+                    if (bLine.startsWith('print(') && bLine.endsWith(')')) {
+                      const inner = bLine.slice(6, -1);
+                      out.push(inner.split(',').map(evalVal).join(' '));
+                    }
+                  });
+                }
+              }
+            } else if (line.startsWith('print(') && line.endsWith(')')) {
+              const inner = line.slice(6, -1);
+              out.push(inner.split(',').map(evalVal).join(' '));
+            } else if (line.includes('=') && !line.includes('==')) {
+              const idx = line.indexOf('=');
+              const k = line.slice(0, idx).trim();
+              const v = line.slice(idx + 1).trim();
+              env[k] = evalVal(v);
+            }
+          }
+          return out.length ? out.join('\n') : '✓ تم تشغيل كود Python بنجاح.';
+        } catch (err) {
+          return '❌ خطأ في كود Python: ' + err.message;
+        }
+      }
+
+      function renderEnglishCard() {
+        const item = englishWordsBank[state.wordIdx % englishWordsBank.length];
+        document.getElementById('en-word-title').textContent = item.en;
+        document.getElementById('en-word-meaning').textContent = item.ar;
+        document.getElementById('en-word-example').textContent = item.ex;
+        document.getElementById('words-learned-count').textContent = state.wordsLearned;
+      }
+
+      function setNewTypingSentence() {
+        currentTypingText = typingSentences[Math.floor(Math.random() * typingSentences.length)];
+        document.getElementById('typing-target-text').textContent = currentTypingText;
+        document.getElementById('typing-user-input').value = '';
+        document.getElementById('live-wpm').textContent = '0';
+        document.getElementById('best-wpm').textContent = state.bestWpm;
+        typingStartTime = null;
+      }
+
+      function renderWalletAndRewards() {
+        document.getElementById('wallet-balance').textContent = state.wallet.balance;
+        document.getElementById('wallet-saved').textContent = state.wallet.saved;
+
+        document.getElementById('wallet-logs-list').innerHTML = state.wallet.logs
+          .slice(0, 6)
+          .map(
+            l => `
+          <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/60 flex items-center justify-between text-xs">
+            <span>${escapeHtml(l.title)}</span>
+            <span class="font-extrabold ${l.type === 'in' ? 'text-emerald-400' : 'text-rose-400'}">${escapeHtml(l.amount)} ${escapeHtml(state.settings.currency)}</span>
+          </div>`
+          )
+          .join('');
+
+        document.getElementById('rewards-store-list').innerHTML = state.rewards
+          .map(
+            r => `
+          <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700/60 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold">${escapeHtml(r.title)}</div>
+              <div class="text-[11px] text-amber-400 font-bold">${r.cost} XP</div>
+            </div>
+            <button data-reward-id="${r.id}" class="redeem-reward-btn px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">استبدال</button>
+          </div>`
+          )
+          .join('');
+      }
+
+      function renderParentPanel() {
+        document.getElementById('lock-father-name').textContent = state.settings.fatherName;
+        document.querySelectorAll('.father-name-lbl').forEach(el => (el.textContent = state.settings.fatherName));
+        document.querySelectorAll('.son-name-lbl').forEach(el => (el.textContent = state.settings.sonName));
+        document.getElementById('set-pin-input').value = state.settings.parentPin;
+        document.getElementById('set-currency-input').value = state.settings.currency;
+
+        const waiting = state.tasks.filter(t => t.status === 'waiting_approval');
+        const box = document.getElementById('parent-approvals-list');
+        if (!waiting.length) {
+          box.innerHTML = '<p class="text-xs text-slate-400">لا توجد مهام معلّقة بانتظار الاعتماد حالياً.</p>';
+        } else {
+          box.innerHTML = waiting
+            .map(
+              t => `
+            <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-between text-xs">
+              <span>${escapeHtml(t.title)} (+${t.xp} XP)</span>
+              <button data-approve-task="${t.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">اعتماد ✓</button>
+            </div>`
+            )
+            .join('');
+        }
+      }
+
+      // ==================== مستمعات الأحداث ====================
+      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btn-view-son').addEventListener('click', () => {
+        document.getElementById('son-view').classList.remove('hidden');
+        document.getElementById('parent-view').classList.add('hidden');
+      });
+
+      document.getElementById('btn-view-parent').addEventListener('click', () => {
+        document.getElementById('son-view').classList.add('hidden');
+        document.getElementById('parent-view').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-unlock-parent').addEventListener('click', () => {
+        const entered = document.getElementById('parent-pin-input').value.trim();
+        if (entered === state.settings.parentPin) {
+          document.getElementById('parent-lock-box').classList.add('hidden');
+          document.getElementById('parent-dashboard-content').classList.remove('hidden');
+          document.getElementById('parent-pin-input').value = '';
+          toast('تم فتح لوحة إشراف الوالد بنجاح');
+        } else {
+          toast('رمز PIN غير صحيح!');
+        }
+      });
+
+      document.getElementById('btn-lock-parent').addEventListener('click', () => {
+        document.getElementById('parent-lock-box').classList.remove('hidden');
+        document.getElementById('parent-dashboard-content').classList.add('hidden');
+      });
+
+      // أزرار الترفيه
+      document.querySelectorAll('.lifestyle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const label = btn.dataset.lifestyle;
+          const pts = Number(btn.dataset.xp || 10);
+          state.xp += pts;
+          state.lifestyleLogs.unshift({ title: label, time: 'الآن' });
+          saveState();
+          renderAll();
+          toast('تم تسجيل ' + label + ' (+' + pts + ' XP)');
+        });
+      });
+
+      document.getElementById('btn-add-gaming').addEventListener('click', () => {
+        state.gamingMinutesToday += 30;
+        state.lifestyleLogs.unshift({ title: 'جلسة لعب (30د) 🎮', time: 'الآن' });
+        saveState();
+        renderAll();
+        toast('تم تسجيل 30 دقيقة لعب 🎮');
+      });
+
+      // رفع صور العائلة
+      document.getElementById('family-photo-input').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const captionInput = document.getElementById('photo-caption-input');
+        compressAndAddPhoto(file, captionInput.value.trim());
+        captionInput.value = '';
+        e.target.value = '';
+      });
+
+      // فتح وتكبير الصورة
+      document.getElementById('family-photos-grid').addEventListener('click', e => {
+        const card = e.target.closest('.photo-card');
+        if (!card) return;
+        const ph = state.familyPhotos.find(p => p.id === card.dataset.photoId);
+        if (!ph) return;
+        selectedPhotoId = ph.id;
+        document.getElementById('modal-photo-img').src = ph.src;
+        document.getElementById('modal-photo-title').textContent = ph.title;
+        document.getElementById('photo-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        document.getElementById('photo-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-delete-photo').addEventListener('click', () => {
+        if (!selectedPhotoId) return;
+        state.familyPhotos = state.familyPhotos.filter(p => p.id !== selectedPhotoId);
+        saveState();
+        renderFamilyPhotos();
+        document.getElementById('photo-modal').classList.add('hidden');
+        toast('تم حذف الصورة من الألبوم');
+      });
+
+      // إضافة مهمة جديدة
+      document.getElementById('add-task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('new-task-title').value.trim();
+        const type = document.getElementById('new-task-type').value;
+        if (!title) return;
+        state.tasks.unshift({
+          id: 't_' + Date.now(),
+          title,
+          type,
+          xp: type === 'homework' ? 25 : 20,
+          money: type === 'chore' ? 10 : 0,
+          status: 'pending'
+        });
+        document.getElementById('new-task-title').value = '';
+        saveState();
+        renderTasksAndSchedule();
+        toast('تمت إضافة المهمة بنجاح');
+      });
+
+      // إنجاز أو اعتماد المهام
+      document.body.addEventListener('click', e => {
+        const completeBtn = e.target.closest('[data-complete-task]');
+        if (completeBtn) {
+          const task = state.tasks.find(t => t.id === completeBtn.dataset.completeTask);
+          if (task) {
+            task.status = 'waiting_approval';
+            saveState();
+            renderAll();
+            toast('تم إرسال المهمة لاعتماد الوالد ' + state.settings.fatherName);
+          }
+        }
+
+        const approveBtn = e.target.closest('[data-approve-task]');
+        if (approveBtn) {
+          const task = state.tasks.find(t => t.id === approveBtn.dataset.approveTask);
+          if (task) {
+            task.status = 'approved';
+            state.xp += task.xp;
+            if (task.money > 0) {
+              state.wallet.balance += task.money;
+              state.wallet.logs.unshift({ title: 'مكافأة: ' + task.title, amount: '+' + task.money, type: 'in' });
+            }
+            saveState();
+            renderAll();
+            toast('تم اعتماد المهمة وإضافة النقاط لحمزة ✅');
+          }
+        }
+
+        const lessonBtn = e.target.closest('.complete-lesson-btn');
+        if (lessonBtn) {
+          const id = lessonBtn.dataset.lessonId;
+          if (!state.completedLessons.includes(id)) {
+            state.completedLessons.push(id);
+            state.xp += 25;
+            saveState();
+            renderAll();
+            toast('أحسنت يا حمزة! أتممت الدرس (+25 XP)');
+          }
+        }
+
+        const redeemBtn = e.target.closest('.redeem-reward-btn');
+        if (redeemBtn) {
+          const rew = state.rewards.find(r => r.id === redeemBtn.dataset.rewardId);
+          if (!rew) return;
+          if (state.xp < rew.cost) {
+            toast('نقاط XP غير كافية لهذه المكافأة حالياً');
+            return;
+          }
+          state.xp -= rew.cost;
+          saveState();
+          renderAll();
+          toast('تم استبدال المكافأة: ' + rew.title + ' 🎉');
+        }
+      });
+
+      // مؤقت بومودورو
+      function updateTimerUI() {
+        const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+        const s = String(pomoSeconds % 60).padStart(2, '0');
+        document.getElementById('pomo-timer-display').textContent = m + ':' + s;
+      }
+
+      document.getElementById('pomo-start-btn').addEventListener('click', function () {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          this.textContent = 'استكمال';
+          return;
+        }
+        this.textContent = 'إيقاف مؤقت';
+        pomoInterval = setInterval(() => {
+          pomoSeconds--;
+          updateTimerUI();
+          if (pomoSeconds <= 0) {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            state.xp += 25;
+            saveState();
+            renderAll();
+            toast('انتهت جلسة التركيز! +25 XP 🎉');
+            pomoSeconds = 25 * 60;
+            updateTimerUI();
+            document.getElementById('pomo-start-btn').textContent = 'ابدأ';
+          }
+        }, 1000);
+      });
+
+      document.getElementById('pomo-study-btn').addEventListener('click', () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoSeconds = 25 * 60;
+        document.getElementById('pomo-mode-label').textContent = 'دراسة مركزة 25د';
+        document.getElementById('pomo-start-btn').textContent = 'ابدأ';
+        updateTimerUI();
+      });
+
+      document.getElementById('pomo-break-btn').addEventListener('click', () => {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        pomoSeconds = 5 * 60;
+        document.getElementById('pomo-mode-label').textContent = 'استراحة قصيرة 5د';
+        document.getElementById('pomo-start-btn').textContent = 'ابدأ';
+        updateTimerUI();
+      });
+
+      // أكاديمية البرمجة
+      document.querySelectorAll('.clang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCodingLang = btn.dataset.clang;
+          document.querySelectorAll('.clang-btn').forEach(b => {
+            b.className =
+              b.dataset.clang === activeCodingLang
+                ? 'clang-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 text-white'
+                : 'clang-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300';
+          });
+          renderCodingAcademy();
+          loadCodingSample();
+        });
+      });
+
+      document.getElementById('btn-run-code').addEventListener('click', runSandboxCode);
+      document.getElementById('btn-reset-code').addEventListener('click', loadCodingSample);
+
+      // مختبر الكتابة
+      document.getElementById('typing-user-input').addEventListener('input', function () {
+        if (!typingStartTime) typingStartTime = Date.now();
+        const typed = this.value;
+        const elapsedMins = Math.max(0.05, (Date.now() - typingStartTime) / 60000);
+        const words = typed.trim().split(/\s+/).filter(Boolean).length;
+        const wpm = Math.round(words / elapsedMins);
+        document.getElementById('live-wpm').textContent = wpm;
+
+        if (typed === currentTypingText) {
+          if (wpm > state.bestWpm) state.bestWpm = wpm;
+          state.xp += 15;
+          saveState();
+          renderAll();
+          toast('ممتاز! سرعتك ' + wpm + ' كلمة/دقيقة (+15 XP)');
+          setNewTypingSentence();
+        }
+      });
+
+      document.getElementById('btn-new-typing').addEventListener('click', setNewTypingSentence);
+
+      // الإنجليزية
+      document.getElementById('btn-next-word').addEventListener('click', () => {
+        state.wordIdx++;
+        renderEnglishCard();
+      });
+
+      document.getElementById('btn-master-word').addEventListener('click', () => {
+        state.wordsLearned++;
+        state.wordIdx++;
+        state.xp += 15;
+        saveState();
+        renderAll();
+        toast('رائع! أضفت كلمة جديدة لرصيدك (+15 XP)');
+      });
+
+      // المحفظة
+      document.getElementById('expense-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('exp-title').value.trim();
+        const amount = Number(document.getElementById('exp-amount').value);
+        const action = document.getElementById('exp-action').value;
+        if (!title || amount <= 0) return;
+
+        if (amount > state.wallet.balance) {
+          toast('الرصيد المتاح لا يكفي لهذه العملية');
+          return;
+        }
+        state.wallet.balance -= amount;
+        if (action === 'save') {
+          state.wallet.saved += amount;
+          state.wallet.logs.unshift({ title: 'ادخار: ' + title, amount: '+' + amount, type: 'in' });
+        } else {
+          state.wallet.logs.unshift({ title: title, amount: '-' + amount, type: 'out' });
+        }
+        document.getElementById('exp-title').value = '';
+        document.getElementById('exp-amount').value = '';
+        saveState();
+        renderWalletAndRewards();
+        toast('تم تسجيل العملية المالية بنجاح');
+      });
+
+      // تحكم الوالد
+      document.getElementById('btn-grant-money').addEventListener('click', () => {
+        const amt = Number(document.getElementById('grant-money-amount').value);
+        const note = document.getElementById('grant-money-note').value.trim() || 'مصروف من الوالد';
+        if (amt <= 0) return;
+        state.wallet.balance += amt;
+        state.wallet.logs.unshift({ title: note, amount: '+' + amt, type: 'in' });
+        document.getElementById('grant-money-amount').value = '';
+        document.getElementById('grant-money-note').value = '';
+        saveState();
+        renderAll();
+        toast('تم تحويل ' + amt + ' ' + state.settings.currency + ' لمحفظة حمزة');
+      });
+
+      document.getElementById('add-appointment-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('app-title-input').value.trim();
+        const day = document.getElementById('app-day-input').value.trim();
+        if (!title || !day) return;
+        state.appointments.unshift({ id: 'a_' + Date.now(), title, day });
+        document.getElementById('app-title-input').value = '';
+        document.getElementById('app-day-input').value = '';
+        saveState();
+        renderTasksAndSchedule();
+        toast('تمت إضافة الموعد لجدول حمزة');
+      });
+
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        const newPin = document.getElementById('set-pin-input').value.trim();
+        const newCurr = document.getElementById('set-currency-input').value.trim();
+        if (newPin.length >= 4) state.settings.parentPin = newPin;
+        if (newCurr) state.settings.currency = newCurr;
+        saveState();
+        renderAll();
+        toast('تم حفظ الإعدادات بنجاح');
+      });
+
+      // التشغيل الأولي
+      renderAll();
+      loadCodingSample();
+      setNewTypingSentence();
+    })();
+  </script>
+</body>
+</html>
